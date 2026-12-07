@@ -2,9 +2,7 @@ import { test, expect } from './fixtures.js';
 
 test('TC-HIS-02: вычисление попадает в журнал', async ({ calc }) => {
   await calc.press('1', '2', '+', '3', '0');
-  await expect(calc.
-    
-  ).toHaveCount(0);
+  await expect(calc.historyItems).toHaveCount(0);
 
   await calc.press('=');
   await expect(calc.historyExpressions).toHaveText(['12 + 30 =']);
