@@ -12,19 +12,24 @@
     "test:watch": "vitest",
     "test:jest": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:e2e": "npx playwright test --project=chromium",
-    "deploy": "npm run build && aws s3 sync dist/ s3://$S3_BUCKET --delete"
+    "deploy": "npm run build && aws s3 sync dist/ s3://$S3_BUCKET --delete",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.10",
     "@types/node": "^26.6.11",
     "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "jest": "^30.5.2",
     "jsdom": "^31.0.1",
     "vite": "^8.3.8",
