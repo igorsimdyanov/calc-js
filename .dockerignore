@@ -8,3 +8,5 @@ coverage
 Dockerfile
 compose.yaml
 .dockerignore
+
+.env.local
