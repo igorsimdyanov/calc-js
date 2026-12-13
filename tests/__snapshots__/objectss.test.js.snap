@@ -1,0 +1,26 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`снапшот состояние после 12 + 30 = 1`] = `
+{
+  "awaitingOperand": false,
+  "current": "42",
+  "entryLabel": null,
+  "error": null,
+  "expression": "12 + 30 =",
+  "history": [
+    {
+      "expression": "12 + 30 =",
+      "id": 1,
+      "result": "42",
+    },
+  ],
+  "memory": null,
+  "operator": null,
+  "overwrite": true,
+  "repeat": {
+    "operand": "30",
+    "operator": "+",
+  },
+  "stored": null,
+}
+`;

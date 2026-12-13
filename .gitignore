@@ -6,7 +6,6 @@ coverage
 
 # состояние заливки в Test IT: идентификаторы конкретного инстанса
 tools/.testit-state.json
-tests/__snapshots__/
 
 # Playwright
 /test-results/
