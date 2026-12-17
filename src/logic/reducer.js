@@ -59,6 +59,13 @@ function reset(state) {
   return { ...initialState, memory: state.memory, history: state.history };
 }
 
+function handleCalculatorError(state, expression, error) {
+  if (error instanceof CalculatorError) {
+    return { ...state, error: error.message, expression };
+  }
+  throw error;
+}
+
 /** Начинает ввод нового числа вместо показанного на экране */
 function startEntry(state, current) {
   return {
@@ -105,7 +112,11 @@ function chooseOperator(state, operator) {
   // Цепочка вычислений: 2 + 3 × → сначала считаем 2 + 3
   if (state.operator) {
     const expression = join(pendingExpression(state), entryText(state), '=');
-    stored = toResultString(calculate(state.stored, state.operator, stored));
+    try {
+      stored = toResultString(calculate(state.stored, state.operator, stored));
+    } catch (error) {
+      return handleCalculatorError(state, expression, error);
+    }
     history = addHistory(history, expression, stored);
   }
 
@@ -143,8 +154,13 @@ function equals(state) {
     return { ...state, expression: `${entryText(state)} =`, entryLabel: null, overwrite: true };
   }
 
-  const result = toResultString(calculate(a, operator, b));
   const expression = `${aText} ${symbol(operator)} ${bText} =`;
+  let result;
+  try {
+    result = toResultString(calculate(a, operator, b));
+  } catch (error) {
+    return handleCalculatorError(state, expression, error);
+  }
 
   return {
     ...state,
@@ -184,10 +200,11 @@ function applyUnary(state, name) {
     const current = toResultString(fn(state.current));
     return { ...state, current, entryLabel, expression, overwrite: true, awaitingOperand: false };
   } catch (error) {
-    if (error instanceof CalculatorError) {
-      return { ...state, error: error.message, expression };
-    }
-    throw error;
+    return handleCalculatorError(state, expression, error);
+    // if (error instanceof CalculatorError) {
+    //   return { ...state, error: error.message, expression };
+    // }
+    // throw error;
   }
 }
 

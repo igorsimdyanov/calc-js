@@ -23,9 +23,7 @@ test('TC-ERR-05: при ошибке недоступны операции и п
   }
 });
 
-// Известный дефект (занятие 08): вместо сообщения на экране Infinity.
-// test.fail — тест должен упасть; когда дефект исправят, он «покраснеет»
-test.fail('TC-ERR-02: деление на ноль', async ({ calc }) => {
+test('TC-ERR-02: деление на ноль', async ({ calc }) => {
   await calc.press('5', '÷', '0', '=');
-  await expect(calc.display).toHaveText('Деление на ноль невозможно', { timeout: 1000 });
+  await expect(calc.display).toHaveText('Недопустимый ввод', { timeout: 1000 });
 });

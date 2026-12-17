@@ -28,25 +28,9 @@ export function normalize(value) {
   return parseFloat(value.toPrecision(PRECISION));
 }
 
-const isInteger = (operand) => Number.isInteger(Number(operand));
-const toInteger = (operand) => Math.trunc(Number(operand));
-const toFloat = (operand) => Number(operand);
-
-/**
- * Разбирает операнды бинарной операции. Целочисленная арифметика
- * не накапливает погрешность, поэтому к дробной переходим только тогда,
- * когда без неё не обойтись.
- */
-function parseOperands(a, b) {
-  if (!isInteger(a) && !isInteger(b)) {
-    return [toFloat(a), toFloat(b)];
-  }
-  return [toInteger(a), toInteger(b)];
-}
-
 /** Бинарная операция: calculate('2', '+', '3') → 5 */
 export function calculate(a, operator, b) {
-  const [x, y] = parseOperands(a, b);
+  const [x, y] = [Number(a), Number(b)];
 
   switch (operator) {
     case '+':
@@ -56,6 +40,9 @@ export function calculate(a, operator, b) {
     case '*':
       return normalize(x * y);
     case '/':
+      if (y === 0) {
+        throw new CalculatorError('Недопустимый ввод')
+      }
       return normalize(x / y);
     default:
       throw new Error(`Неизвестная операция: ${operator}`);
@@ -79,7 +66,11 @@ export function squareRoot(a) {
 
 /** 1/x */
 export function reciprocal(a) {
-  return normalize(1 / Number(a));
+  const y = Number(a);
+  if (y === 0) {
+    throw new CalculatorError('Недопустимый ввод')
+  }
+  return normalize(1 / y);
 }
 
 /** +/− */

@@ -31,6 +31,16 @@ describe('Калькулятор', () => {
     expect(expression()).toHaveTextContent('12 + 30 =');
   });
 
+  it('вычисляет 1 + 0.5 = 1.5', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await press(user, 'digit-1', 'add', 'digit-0', 'decimal', 'digit-5', 'equals');
+
+    expect(display()).toHaveTextContent(/^1,5$/);
+    expect(expression()).toHaveTextContent('1 + 0,5 =');
+  });
+
   it('принимает ввод с клавиатуры', async () => {
     const user = userEvent.setup();
     render(<App />);
