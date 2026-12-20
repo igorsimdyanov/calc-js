@@ -15,3 +15,4 @@ tools/.testit-state.json
 /playwright/.auth/
 
 .env.local
+reports/
