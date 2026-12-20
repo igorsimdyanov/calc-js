@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json.schemastore.org/stryker.json",
+  "testRunner": "vitest",
+  "vitest": {
+    "configFile": "vite.config.js",
+    "related": true
+  },
+  "mutate": ["src/logic/arithmetic.js"],
+  "reporters": ["clear-text", "progress", "html", "json"],
+  "htmlReporter": {
+    "fileName": "reports/mutation/mutation.html"
+  },
+  "jsonReporter": {
+    "fileName": "reports/mutation/mutation.json"
+  },
+  "thresholds": {
+    "high": 80,
+    "low": 60,
+    "break": 80
+  },
+  "concurrency": 4,
+  "cleanTempDir": "always",
+  "allowConsoleColors": false,
+  "ignorePatterns": [
+    ".env",
+    ".env.*",
+    ".claude",
+    ".github",
+    "coverage",
+    "dist",
+    "docs",
+    "e2e",
+    "jmeter.log",
+    "playwright-report",
+    "public",
+    "reports",
+    "test-results",
+    "tools"
+  ]
+}
